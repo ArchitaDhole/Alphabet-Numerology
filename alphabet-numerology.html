@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alphabet Number Calculator</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #fff7ed, #fce7f3);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      color: #29212e;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(100, 50, 80, 0.12);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .header .icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #9d174d;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 16px;
+      border: 1px solid #e5d5df;
+      border-radius: 14px;
+      font-size: 18px;
+      outline: none;
+      resize: vertical;
+      transition: 0.2s;
+    }
+
+    textarea:focus {
+      border-color: #db2777;
+      box-shadow: 0 0 0 3px #fce7f3;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .calculate {
+      background: #be185d;
+      color: white;
+    }
+
+    .calculate:hover {
+      background: #9d174d;
+      transform: translateY(-2px);
+    }
+
+    .clear {
+      background: #f3f4f6;
+      color: #444;
+    }
+
+    .result {
+      display: none;
+      margin-top: 28px;
+      padding: 24px;
+      background: #fff1f7;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .result h2 {
+      font-size: 13px;
+      color: #9d174d;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .final-number {
+      font-size: 65px;
+      font-weight: 800;
+      color: #be185d;
+      margin: 10px 0;
+    }
+
+    .calculation {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.8;
+      word-break: break-word;
+    }
+
+    .mapping {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .mapping h3 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #555;
+    }
+
+    .mapping-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .mapping-item {
+      background: #faf5f8;
+      padding: 10px 4px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .mapping-item strong {
+      display: block;
+      color: #be185d;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="icon">🔢</div>
+      <h1>Alphabet Number Calculator</h1>
+      <p class="subtitle">
+        Enter any name or word and discover its single-digit number.
+      </p>
+    </div>
+
+    <label for="alphabetInput">Enter Alphabets</label>
+
+    <textarea
+      id="alphabetInput"
+      placeholder="Example: abcde"
+      autofocus
+    ></textarea>
+
+    <div class="buttons">
+      <button class="calculate" onclick="calculate()">
+        Calculate Number
+      </button>
+
+      <button class="clear" onclick="clearAll()">
+        Clear
+      </button>
+    </div>
+
+    <div class="result" id="result">
+
+      <h2>Final Number</h2>
+
+      <div class="final-number" id="finalNumber">0</div>
+
+      <div class="calculation" id="calculation"></div>
+
+    </div>
+
+    <div class="mapping">
+
+      <h3>Alphabet Number Mapping</h3>
+
+      <div class="mapping-grid">
+        <div class="mapping-item"><strong>1</strong>A I J Q Y</div>
+        <div class="mapping-item"><strong>2</strong>B K R</div>
+        <div class="mapping-item"><strong>3</strong>C G L S</div>
+        <div class="mapping-item"><strong>4</strong>D M T</div>
+        <div class="mapping-item"><strong>5</strong>E H N X</div>
+        <div class="mapping-item"><strong>6</strong>U V W</div>
+        <div class="mapping-item"><strong>7</strong>O Z</div>
+        <div class="mapping-item"><strong>8</strong>P F</div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Alphabet Number Calculator
+    </div>
+
+  </div>
+
+  <script>
+
+    const alphabetMap = {
+      a: 1, i: 1, j: 1, q: 1, y: 1,
+      b: 2, k: 2, r: 2,
+      c: 3, g: 3, l: 3, s: 3,
+      d: 4, m: 4, t: 4,
+      e: 5, h: 5, n: 5, x: 5,
+      u: 6, v: 6, w: 6,
+      o: 7, z: 7,
+      p: 8, f: 8
+    };
+
+    function calculate() {
+
+      const input = document
+        .getElementById("alphabetInput")
+        .value
+        .toLowerCase();
+
+      const letters = input.match(/[a-z]/g);
+
+      if (!letters || letters.length === 0) {
+        alert("Please enter some alphabets!");
+        return;
+      }
+
+      const values = [];
+
+      for (const letter of letters) {
+
+        if (alphabetMap[letter] !== undefined) {
+          values.push(alphabetMap[letter]);
+        } else {
+          alert("Invalid alphabet: " + letter);
+          return;
+        }
+
+      }
+
+      let sum = values.reduce((total, value) => total + value, 0);
+
+      let steps = [];
+      steps.push(values.join(" + ") + " = " + sum);
+
+      let finalNumber = sum;
+
+      while (finalNumber > 9) {
+
+        const digits = String(finalNumber)
+          .split("")
+          .map(Number);
+
+        finalNumber = digits.reduce(
+          (total, digit) => total + digit,
+          0
+        );
+
+        steps.push(
+          digits.join(" + ") + " = " + finalNumber
+        );
+
+      }
+
+      document.getElementById("finalNumber").textContent =
+        finalNumber;
+
+      document.getElementById("calculation").innerHTML =
+        "<strong>Calculation:</strong><br>" +
+        steps.join("<br>");
+
+      document.getElementById("result").style.display = "block";
+
+    }
+
+    function clearAll() {
+
+      document.getElementById("alphabetInput").value = "";
+
+      document.getElementById("result").style.display = "none";
+
+    }
+
+  </script>
+
+</body>
+</html>
